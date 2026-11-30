@@ -1037,8 +1037,12 @@ function basculerTbi(on = !tbi()) {
 
 const OUVERTS = {
   1: [ 1, 2, 3, 4 ],
-  2: [ 1 ]
+  2: [ 1, 2 ]
 };
+
+const SORTIES = [ [ "2026-12-08", 2, 4 ] ];
+
+for (const [d, c, n] of SORTIES) if (d <= (new Date).toLocaleDateString("en-CA")) for (let k = 1; k <= n; k++) if (!(OUVERTS[c] || []).includes(k)) (OUVERTS[c] = OUVERTS[c] || []).push(k);
 
 const ouvert = (c, d) => (OUVERTS[c] || []).includes(+d);
 
