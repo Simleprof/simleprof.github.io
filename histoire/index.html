@@ -468,13 +468,18 @@ footer{color:var(--ink-3);font-size:12px;text-align:center;padding:26px 0 8px}
 .plein-ecran svg{width:18px;height:18px}
 @media (min-width: 900px){ .plein-ecran,.retour .plein-ecran{display:inline-flex} }
 
-.tbi-btn{display:none;margin-left:auto;padding:8px 10px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);opacity:.45;flex:none}
-.tbi-btn:hover{opacity:1;background:var(--surface)}
+.tbi-btn{display:none;margin-left:auto;align-items:center;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);flex:none}
+.tbi-btn:hover{background:var(--ink);color:var(--bg)}
+
+.tbi-taille{display:none;align-items:center;justify-content:center;min-width:52px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:800 20px/1 var(--titre);color:var(--ink-2);flex:none}
+body.tbi .tbi-taille{display:inline-flex}
+body.tbi .retour .plein-ecran{margin-left:0}
+.retour [data-gros="-1"]{margin-left:auto}
 .plein-ecran + .tbi-btn{margin-left:0}
 @media (min-width: 900px){ .tbi-btn{display:inline-flex} }
 body.tbi .tbi-btn{opacity:1;background:var(--ink);color:var(--bg)}
 body.tbi .wrap{max-width:1100px;zoom:1.7}
-body.tbi #hero,body.tbi .par-oi,body.tbi footer,body.tbi .dossiers .astuce{display:none}
+body.tbi #hero,body.tbi footer,body.tbi .dossiers .astuce{display:none}
 body.tbi .dossiers{margin-top:6px}
 body.tbi .titre-tbi{display:block}
 .titre-tbi{display:none;font:800 32px/1.1 var(--titre);margin:4px 0 0}
@@ -579,6 +584,7 @@ body.tbi .retro .etiq{font-size:18px}
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10"/></svg></div>
     <div><span class="eyebrow">3e secondaire · Exercices</span><b>Histoire du Québec et du Canada</b></div>
     <button class="plein-ecran" data-plein></button>
+    <button class="tbi-btn" data-tbi>TBI</button>
   </header>
 
   <main>
@@ -1241,7 +1247,7 @@ function fermer() {
   render();
 }
 
-const barreRetour = (titre, sous, picto) => `<div class="retour"><button data-fermer aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><span class="txt-retour">Retour</span></button>${picto}<div class="titre-act"><b>${esc(titre)}</b><small>${esc(sous)}</small></div><button class="plein-ecran" data-plein>${txtPlein()}</button></div>`;
+const barreRetour = (titre, sous, picto) => `<div class="retour"><button data-fermer aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><span class="txt-retour">Retour</span></button>${picto}<div class="titre-act"><b>${esc(titre)}</b><small>${esc(sous)}</small></div><button class="tbi-taille" data-gros="-1" aria-label="Plus petit">A−</button><button class="tbi-taille" data-gros="1" aria-label="Plus gros">A+</button><button class="plein-ecran" data-plein>${txtPlein()}</button></div>`;
 
 const FANTOME = '<div class="retro" style="visibility:hidden"><b>La bonne réponse</b><br>Une ligne d\'explication.<br><span class="page">📒 Cahier p. 1</span></div><div class="suite" style="visibility:hidden"><span class="btn">Suivante</span></div>';
 
@@ -1253,15 +1259,19 @@ function ajuster() {
   }
   const fantome = retro && !retro.innerHTML;
   if (fantome) retro.innerHTML = FANTOME;
+  const plancher = tbi() ? 1 : .5;
   let k = 1.4;
   si.style.zoom = k;
-  while (k > .5 && sh.scrollHeight > sh.clientHeight + 1) {
+  while (k > plancher && sh.scrollHeight > sh.clientHeight + 1) {
     k = Math.round((k - .05) * 100) / 100;
     si.style.zoom = k;
   }
+  if (tbi() && gros !== 1) si.style.zoom = Math.round(k * gros * 100) / 100;
   if (fantome) retro.innerHTML = "";
   obsFeuille?.takeRecords();
 }
+
+let gros = 1;
 
 let obsFeuille = null;
 
@@ -2038,6 +2048,11 @@ document.addEventListener("click", e => {
   const t = e.target;
   if (t.closest("[data-plein]")) return basculerPlein();
   if (t.closest("[data-tbi]")) return basculerTbi();
+  const gr = t.closest("[data-gros]");
+  if (gr) {
+    gros = Math.min(2, Math.max(.7, Math.round((gros + .15 * gr.dataset.gros) * 100) / 100));
+    return ajuster();
+  }
   const ch = t.closest("[data-chap]");
   if (ch) return choisirChap(ch.dataset.chap);
   if (t.closest("[data-voir]")) return voir();
@@ -2237,7 +2252,7 @@ if (qr) {
   store.set("choix", [ +qr[1] ]);
   render();
   lancer("examen5");
-} else if (ACTIVITES.some(a => a.id === h) || h === "ecris" || h === "examen" || h === "examen5" || /^test[1-4]$/.test(h)) lancer(h);
+} else if (h === "tbi") basculerTbi(true); else if (ACTIVITES.some(a => a.id === h) || h === "ecris" || h === "examen" || h === "examen5" || /^test[1-4]$/.test(h)) lancer(h);
 </script>
 </body>
 </html>
