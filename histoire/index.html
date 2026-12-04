@@ -539,6 +539,14 @@ body.tbi .tag-oi i{width:28px;height:28px}
 .reponse li{margin:5px 0}
 .reponse li::marker{color:var(--c);font-weight:800}
 body.tbi .reponse{font-size:30px}
+
+body.tbi .lt-ch b{font-size:24px}
+body.tbi .lt-ch small{font-size:17px}
+body.tbi .duo div{font-size:26px}
+body.tbi .duo span{font-size:22px}
+body.tbi .lien{font-size:22px}
+body.tbi .choix.ordre .an{font-size:24px}
+@media (min-width:900px){body.tbi .choix.lien-ch,body.tbi .choix.coche{grid-template-columns:1fr 1fr}}
 body.tbi .retro.rep{background:var(--surface);border:3px solid var(--c)}
 body.tbi .retro .etiq{font-size:18px}
 .lettre{font-family:var(--titre);font-weight:800;color:var(--a,var(--c));margin-right:6px}
@@ -1177,7 +1185,7 @@ const oiDe = id => OIS.find(o => o.id === id);
 
 const BRAVO = [ "Exact!", "Oui!", "Bien vu!", "C'est ça!", "Parfait!" ];
 
-const LETTRES = "ABCDE";
+const LETTRES = "ABCDEFGHIJ";
 
 function render() {
   $("sansjs")?.remove();
@@ -1754,6 +1762,10 @@ function voir() {
     }
     const corps = m.inter ? repInter(m) : m.ouverte ? joliReponse(m.r) : `<p><strong class="tete">${esc(m.rAff || m.r)}</strong></p>${m.corr ? `<p>${m.corrH || esc(m.corr)}</p>` : ""}`;
     $("retro").innerHTML = `<div class="retro rep"><span class="etiq">Réponse ${run.k + 1} · ${txtPts(points(m))}</span><div class="reponse">${corps}</div>${page(m.p, m.d, m)}</div><div class="suite"><button class="btn acc" data-suite>Suivante →</button></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => $("retro").querySelector(".retro")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    })));
     return;
   }
   $("retro").innerHTML = `<div class="ec-compare${mien ? " ec-2" : ""}">${mien ? `<div class="retro mien"><span class="etiq">Ta réponse</span><p>${esc(mien)}</p></div>` : ""}<div class="retro rep"><span class="etiq">La réponse</span><div class="reponse">${joliReponse(m.r)}</div>${page(m.p, m.d, m)}</div></div>\n    <div class="choix deux auto"><button data-auto="1">✓ ${tbi() ? "On l'avait" : "Je l'avais"}</button><button data-auto="0">Pas encore</button></div>`;
