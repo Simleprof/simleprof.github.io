@@ -363,7 +363,7 @@ body.tbi .titre p,body.tbi .bref,body.tbi footer,body.tbi .sx-exam{display:none}
 </div><div class="bref" id="bref" aria-hidden="true"></div></header>
 <div class="wrap">
   <main id="train"><p>Ouvre cette page dans ton navigateur (Safari, Chrome ou Edge) : l'aperçu de ton application ne l'affiche pas.</p></main>
-  <footer>Monde contemporain · Secondaire 5 · <b>Confidentialité&nbsp;:</b> aucun compte, aucun cookie, aucune statistique. Tes choix restent sur ton appareil. Comme tout hébergeur, GitHub garde un journal technique des visites (adresse IP).</footer>
+  <footer>Monde contemporain · Secondaire 5</footer>
 </div>
 <script>
 const parse = s => {
@@ -1288,12 +1288,12 @@ function fin() {
   faits[RUN.id] = iso(new Date);
   store.set("faits", faits);
   const aRelire = [ ...new Set(RUN.res.filter(r => !r.ok).map(r => r.s)) ].sort();
-  const [verdict, ton, chapo] = bons === n ? [ "Sans faute", "ok", "Tout juste. Tu peux passer à d'autres sections." ] : bons / n >= .7 ? [ "Solide", "ok", "Presque tout. Relis ce qui a accroché, puis rejoue." ] : bons / n >= .4 ? [ "À moitié", "moyen", "C'est un début. Relis les pages indiquées avant de rejouer." ] : [ "À reprendre", "ko", "Relis tes notes de cours sur ces sections, puis rejoue." ];
+  const [verdict, ton] = bons === n ? [ "Sans faute", "ok" ] : bons / n >= .7 ? [ "Solide", "ok" ] : bons / n >= .4 ? [ "À moitié", "moyen" ] : [ "À reprendre", "ko" ];
   $t("train").innerHTML = `<article class="jeu"><section class="une">\n      <p class="une-m"><b>Tour du monde</b><span>${esc(fmt(new Date, {
     weekday: "long",
     day: "numeric",
     month: "long"
-  }))}</span></p>\n      <div class="une-titre"><strong class="${ton}">${verdict}</strong><p class="une-score">${bons}/${n}<small>${esc(a.nom || "Série")}</small></p></div>\n      <p class="une-chapo">${chapo}</p><p class="une-secs">${secs().length === TOUTES.length ? "Série sur toutes les sections" : (secs().length > 1 ? "Série sur les sections " : "Série sur la section ") + secs().map(num).join(", ")}</p>\n      <ol>${RUN.res.map((r, j) => `<li class="${r.ok ? "ok" : "ko"}"><i>${r.ok ? "✓" : "✗"}</i><span>${j + 1}. ${esc(r.court)}${!r.ok && r.bonne && !r.court.includes(r.bonne) ? ` → <b>${esc(r.bonne)}</b>` : ""}</span></li>`).join("")}</ol>\n      <span class="une-r">${aRelire.length ? `📘 À relire : ${aRelire.map(s => "manuel p. " + PAGES_SEC[s] + " (section " + num(s) + ")").join(", ")}` : "Rien à relire."}</span>\n    </section>\n    <p class="fin-btns">${RETOUR ? `<button class="gros" data-retour>📘 Retour aux notes</button>` : ""}<button class="gros${RETOUR ? " ghost" : ""}" id="rejouer">Rejouer</button><button class="gros ghost" data-menu>Menu</button></p></article>`;
+  }))}</span></p>\n      <div class="une-titre"><strong class="${ton}">${verdict}</strong><p class="une-score">${bons}/${n}<small>${esc(a.nom || "Série")}</small></p></div>\n      <ol>${RUN.res.map((r, j) => `<li class="${r.ok ? "ok" : "ko"}"><i>${r.ok ? "✓" : "✗"}</i><span>${j + 1}. ${esc(r.court)}${!r.ok && r.bonne && !r.court.includes(r.bonne) ? ` → <b>${esc(r.bonne)}</b>` : ""}</span></li>`).join("")}</ol>\n      <span class="une-r">${aRelire.length ? `📘 À relire : ${aRelire.map(s => "manuel p. " + PAGES_SEC[s] + " (section " + num(s) + ")").join(", ")}` : "Rien à relire."}</span>\n    </section>\n    <p class="fin-btns">${RETOUR ? `<button class="gros" data-retour>📘 Retour aux notes</button>` : ""}<button class="gros${RETOUR ? " ghost" : ""}" id="rejouer">Rejouer</button><button class="gros ghost" data-menu>Menu</button></p></article>`;
 }
 
 const RETOUR = (() => {

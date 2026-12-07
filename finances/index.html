@@ -280,7 +280,7 @@ footer{margin-top:36px;padding-top:14px;border-top:3px solid var(--line);color:v
 <div class="wrap">
   <header class="top"><b class="marque">Au<b>comptant</b></b><i class="cours" style="font-style:normal">Éduc fin · Sec 5</i></header>
   <main id="train"><p>Ouvre cette page dans ton navigateur (Safari, Chrome ou Edge) : l'aperçu de ton application ne l'affiche pas.</p></main>
-  <footer>Éducation financière · Secondaire 5 · <b>Confidentialité :</b> aucun compte, aucun cookie, aucune statistique. Tes choix restent sur ton appareil. Comme tout hébergeur, GitHub garde un journal technique des visites (adresse IP).</footer>
+  <footer>Éducation financière · Secondaire 5</footer>
 </div>
 <script>
 const parse = s => {
@@ -1551,11 +1551,10 @@ function fin() {
   faits[RUN.id] = true;
   store.set("faits", faits);
   const pages = [ ...new Set(RUN.res.filter(r => !r.ok && r.p).map(r => r.p)) ].sort((x, y) => x - y);
-  const msg = bons === n ? "Parfait. Rien à relire." : bons / n >= .7 ? "Solide. Relis ces pages, puis rejoue." : "Relis ces pages, puis reviens : ça va rentrer.";
   $t("train").innerHTML = `<div class="jeu">\n    <div class="recu"><div class="r-h">AU COMPTANT · REÇU</div><div class="r-s">${esc(a.nom)} · ${esc(fmt(new Date, {
     day: "numeric",
     month: "long"
-  }))}</div>\n      ${RUN.res.map((r, j) => `<div class="r-l${r.ok ? "" : " ko"}"><span>${j + 1}. ${esc(r.court)}</span><b>${r.ok ? "✓" : "✗"}</b></div>`).join("")}\n      <div class="r-tot"><span>TOTAL</span><b>${bons} / ${n}</b></div>\n      ${pages.length ? `<div class="r-relire">📒 À relire : cahier p. ${pages.join(", ")}</div>` : ""}\n      <div class="r-msg">${msg}</div><div class="r-code"></div></div>\n    <div class="fin-btns">${RETOUR ? `<button class="gros" data-retour>📘 Retour aux notes</button>` : ""}<button class="gros${RETOUR ? " ghost" : ""}" id="rejouer">Rejouer</button><button class="gros ghost" data-menu>Menu</button></div></div>`;
+  }))}</div>\n      ${RUN.res.map((r, j) => `<div class="r-l${r.ok ? "" : " ko"}"><span>${j + 1}. ${esc(r.court)}</span><b>${r.ok ? "✓" : "✗"}</b></div>`).join("")}\n      <div class="r-tot"><span>TOTAL</span><b>${bons} / ${n}</b></div>\n      ${pages.length ? `<div class="r-relire">📒 À relire : cahier p. ${pages.join(", ")}</div>` : ""}\n      <div class="r-code"></div></div>\n    <div class="fin-btns">${RETOUR ? `<button class="gros" data-retour>📘 Retour aux notes</button>` : ""}<button class="gros${RETOUR ? " ghost" : ""}" id="rejouer">Rejouer</button><button class="gros ghost" data-menu>Menu</button></div></div>`;
 }
 
 const RETOUR = (() => {
