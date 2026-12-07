@@ -1240,7 +1240,7 @@ function lancer(id) {
 function montrer() {
   const q = RUN.qs[RUN.i], a = actDe(RUN.id), exam = RUN.id.startsWith("examen");
   RUN.repondu = false;
-  $t("train").innerHTML = `<div class="jeu" style="--c1:${a.c1};--c2:${a.c2}">\n    <div class="jeu-h"><button class="retour" data-menu>← Menu</button><div class="jeu-t"><b>${esc(a.nom)}</b><small>${exam ? "Sections " + secs().join(", ") : a.oi ? "OI · " + esc(a.oi) : a.sous || "Calcul et méthode"} · ${RUN.i + 1}/${RUN.qs.length}</small></div></div>\n    <div class="seg-bar">${RUN.qs.map((_, j) => `<i class="${j < RUN.res.length ? RUN.res[j].ok ? "ok" : "ko" : j === RUN.i ? "cur" : ""}"></i>`).join("")}</div>\n    ${exam ? `<p class="q-kick">${esc(actDe(q.act).nom)}</p>` : ""}\n    <div class="scene" id="scene"></div><div id="retro"></div></div>`;
+  $t("train").innerHTML = `<div class="jeu" style="--c1:${a.c1};--c2:${a.c2}">\n    <div class="jeu-h">${RETOUR ? '<button class="retour" data-retour>← Mes notes</button>' : '<button class="retour" data-menu>← Menu</button>'}<div class="jeu-t"><b>${esc(a.nom)}</b><small>${exam ? "Sections " + secs().join(", ") : a.oi ? "OI · " + esc(a.oi) : a.sous || "Calcul et méthode"} · ${RUN.i + 1}/${RUN.qs.length}</small></div></div>\n    <div class="seg-bar">${RUN.qs.map((_, j) => `<i class="${j < RUN.res.length ? RUN.res[j].ok ? "ok" : "ko" : j === RUN.i ? "cur" : ""}"></i>`).join("")}</div>\n    ${exam ? `<p class="q-kick">${esc(actDe(q.act).nom)}</p>` : ""}\n    <div class="scene" id="scene"></div><div id="retro"></div></div>`;
   VUES[q.type](q, $t("scene"));
 }
 

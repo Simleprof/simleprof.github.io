@@ -424,6 +424,16 @@ body:has(#retour-tdb) .vue-choix { display: none; }
 
 @media print{.qr5{opacity:1;margin:10px 0 0;padding:6px 12px;gap:12px;font-size:.9em}.qr5 svg{display:block;width:.75in;height:.75in}.qr5 a{display:none}}
 
+
+@media screen{
+.qr5{display:block;max-width:none;margin:48px 0 20px;padding:30px 22px 28px;border:0;border-radius:18px;background:#13202F;color:#fff;opacity:1;text-align:center;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.qr5 b{font-family:var(--serif);font-size:clamp(2rem,7vw,2.8rem);font-weight:600;line-height:1.1}
+.qr5 span{font-size:1.15rem;margin-top:10px;opacity:.92}
+.qr5 a{margin-top:20px;min-height:58px;padding:15px 30px;font-size:1.25rem;border:0;background:var(--accent);color:#fff}
+.qr5 a:hover{filter:brightness(1.12)}
+.qr5 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+}
+
 .qr5-affiche{margin:56px 0 0;background:#15171C;color:#fff;border-radius:18px;box-shadow:0 0 0 2px var(--line,#ccc);padding:36px 20px;display:grid;gap:16px;justify-items:center;text-align:center}
 .qr5-affiche h2{margin:0;font-family:var(--display,inherit);font-weight:400;font-size:clamp(2.8rem,10vw,4rem);line-height:1;text-transform:uppercase;color:#FFDC38}
 .qr5-affiche p{margin:0;max-width:34ch;font-size:1.1rem;line-height:1.45}
@@ -611,22 +621,6 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     </div>
   </section>
 
-  <section class="topic" id="integration">
-    <div class="th"><h3>L'intégration et la paix sociale</h3><span class="ess">Essentiel</span></div>
-    <dl class="lex"><div style="--c:var(--c-amn)"><dt>Intégration</dt><dd>Le processus par lequel un immigrant <strong>devient membre</strong> de la société d'accueil : il apprend la langue, travaille et participe à la vie collective, tout en gardant sa culture.</dd></div><div style="--c:var(--c-amn)"><dt>Paix sociale</dt><dd>La situation d'une société où les groupes <strong>vivent ensemble sans conflits graves</strong> : chacun s'y sent traité avec justice et a sa place.</dd></div></dl>
-    <p><strong>Pourquoi l'intégration est-elle importante pour la paix sociale?</strong> La paix sociale, c'est la bonne entente entre les gens. Ce qui la menace, c'est un immigrant :</p>
-    <ul><li>au <strong>chômage</strong> ;</li><li><strong>isolé</strong> ;</li><li>poussé vers le <strong>travail au noir</strong> ;</li><li><strong>exploité</strong>.</li></ul>
-    <p>L'intégration réduit chacun de ces risques.</p>
-    <p>Un immigrant intégré est moins <strong>exclu</strong> (ni isolé, ni pauvre, ni laissé en marge), et des groupes qui se côtoient et partagent les mêmes règles ont moins de <strong>préjugés</strong> et de <strong>tensions</strong>. Il contribue aussi à l'économie et paie des impôts : tout le monde y gagne.</p>
-    <div class="warn"><b>Piège</b>S'intégrer, ce n'est pas <strong>abandonner sa culture</strong>. C'est devenir membre de la société d'accueil et en partager les règles communes.</div>
-    <div class="play">
-      <span class="play-t">À toi de jouer</span>
-      <div class="qz">
-        <details><summary><span class="k">Explique</span>Donne un risque pour la société si les immigrants ne sont pas bien intégrés.<span class="go">Révéler</span></summary><div class="ans">Au choix : l'<strong>exclusion</strong> et la pauvreté, des <strong>tensions</strong> entre les groupes, des préjugés.</div></details>
-      </div>
-    </div>
-  </section>
-
   <section class="topic" id="diplomes">
     <div class="th"><h3>La reconnaissance des diplômes</h3><span class="ess">Essentiel</span></div>
     <div class="viz">
@@ -647,6 +641,12 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     <p>Pour une profession réglementée (médecin, ingénieur, plombier, enseignant), on peut exiger :</p>
     <ul><li>des <strong>examens</strong> ;</li><li>une preuve de <strong>maîtrise de la langue</strong> ;</li><li>la vérification des <strong>antécédents judiciaires</strong> ;</li><li>des <strong>références</strong> ;</li><li>un <strong>stage</strong> au Canada.</li></ul>
     <div class="note"><b>Les ententes qui aident</b><strong>France–Québec (2008)</strong> : reconnaissance mutuelle des qualifications. <strong>AECG Canada–Union européenne (2017)</strong> : un médecin, un ingénieur ou un avocat européen obtient plus facilement un permis de travail. Ces ententes ne changent pas les règles d'immigration.</div>
+    <p><strong>La conséquence : plus de chômage.</strong> En 2022, au Canada, les immigrants de 25 à 54 ans arrivés depuis moins de cinq ans ont un taux de chômage de <strong>8,3 %</strong>, contre <strong>4,5 %</strong> pour les personnes nées au pays (Statistique Canada).</p>
+    <ol class="steps">
+      <li><span>Le diplôme n'est <strong>pas reconnu</strong> : l'immigrant reste au <strong>chômage</strong> ou prend un emploi sous ses compétences.</span></li>
+      <li><span>Sans emploi à sa mesure, il <strong>s'intègre plus difficilement</strong> : pauvreté, isolement, travail au noir.</span></li>
+      <li><span>Une solution possible : la <strong>discrimination positive</strong>, qui l'aide à être embauché.</span></li>
+    </ol>
     <div class="play">
       <span class="play-t">À toi de jouer</span>
       <div class="qz">
@@ -655,10 +655,26 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     </div>
   </section>
 
+  <section class="topic" id="integration">
+    <div class="th"><h3>L'intégration et la paix sociale</h3><span class="ess">Essentiel</span></div>
+    <dl class="lex"><div style="--c:var(--c-amn)"><dt>Intégration</dt><dd>Le processus par lequel un immigrant <strong>devient membre</strong> de la société d'accueil : il apprend la langue, travaille et participe à la vie collective, tout en gardant sa culture.</dd></div><div style="--c:var(--c-amn)"><dt>Paix sociale</dt><dd>La situation d'une société où les groupes <strong>vivent ensemble sans conflits graves</strong> : chacun s'y sent traité avec justice et a sa place.</dd></div></dl>
+    <p><strong>Pourquoi l'intégration est-elle importante pour la paix sociale?</strong> La paix sociale, c'est la bonne entente entre les gens. Ce qui la menace, c'est un immigrant :</p>
+    <ul><li>au <strong>chômage</strong> ;</li><li><strong>isolé</strong> ;</li><li>poussé vers le <strong>travail au noir</strong> ;</li><li><strong>exploité</strong>.</li></ul>
+    <p>L'intégration réduit chacun de ces risques.</p>
+    <p>Un immigrant intégré est moins <strong>exclu</strong> (ni isolé, ni pauvre, ni laissé en marge), et des groupes qui se côtoient et partagent les mêmes règles ont moins de <strong>préjugés</strong> et de <strong>tensions</strong>. Il contribue aussi à l'économie et paie des impôts : tout le monde y gagne.</p>
+    <div class="warn"><b>Piège</b>S'intégrer, ce n'est pas <strong>abandonner sa culture</strong>. C'est devenir membre de la société d'accueil et en partager les règles communes.</div>
+    <div class="play">
+      <span class="play-t">À toi de jouer</span>
+      <div class="qz">
+        <details><summary><span class="k">Explique</span>Donne un risque pour la société si les immigrants ne sont pas bien intégrés.<span class="go">Révéler</span></summary><div class="ans">Au choix : l'<strong>exclusion</strong> et la pauvreté, des <strong>tensions</strong> entre les groupes, des préjugés.</div></details>
+      </div>
+    </div>
+  </section>
+
   <section class="topic" id="discrimination">
     <div class="th"><h3>La discrimination positive</h3></div>
     <dl class="lex"><div style="--c:var(--accent)"><dt>Discrimination positive</dt><dd>Mesures qui <strong>favorisent</strong> à l'embauche les groupes qui ont <strong>moins accès à l'emploi</strong>, à cause de leur origine, de leur sexe ou d'un handicap. <span class="ex">Par exemple, des subventions aux entreprises qui embauchent des immigrants.</span></dd></div></dl>
-    <p>Le but : <span class="key">contrer le racisme et la discrimination au moment de l'embauche.</span></p>
+    <p>Le but : <span class="key">contrer le racisme et la discrimination au moment de l'embauche.</span> Elle réduit aussi le chômage des immigrants, ce qui facilite leur intégration.</p>
     <p>Au Canada, on dit plutôt « <strong>équité en matière d'emploi</strong> » (loi de 1995).</p>
     <div class="duo">
       <div class="side" style="--c:var(--c-amn)">
@@ -694,13 +710,13 @@ body:has(#retour-tdb) .vue-choix { display: none; }
       <div class="side" style="--c:var(--c-afrique)">
         <h4>Pour le pays de départ</h4>
         <ul>
-          <li><i>+</i><span>Les migrants <strong>envoient de l'argent</strong> à leur famille : <strong>3 fois plus</strong> que l'aide internationale des pays développés.</span></li>
+          <li><i>+</i><span>Les migrants <strong>envoient de l'argent</strong> à leur famille. C'est énorme : environ <strong>656 milliards de dollars</strong> américains en 2023 (Banque mondiale).</span></li>
           <li><i>+</i><span>Ceux qui reviennent rapportent des <strong>savoirs</strong> et des projets.</span></li>
           <li><i>−</i><span>L'<strong>exode des cerveaux</strong> : le pays perd ses travailleurs les plus qualifiés.</span></li>
         </ul>
       </div>
     </div>
-    <div class="note"><b>Nuance : et au Canada?</b><span class="sert">Plus loin que le manuel : pour comprendre, pas pour apprendre par cœur.</span>En 2023, le rapporteur spécial de l'ONU sur les formes contemporaines d'esclavage, Tomoya Obokata, a visité le Canada. Selon lui, le Programme des travailleurs étrangers temporaires <strong>favorise l'esclavage moderne</strong>. La raison principale : le permis lie le travailleur à <strong>un seul employeur</strong>. S'il se plaint, il risque de perdre son emploi et son droit de rester. (ONU Info, 2023)</div>
+    <div class="note"><b>Nuance : et au Canada?</b><span class="sert">Plus loin que le manuel.</span>En 2023, le rapporteur spécial de l'ONU sur les formes contemporaines d'esclavage, Tomoya Obokata, a visité le Canada. Selon lui, le Programme des travailleurs étrangers temporaires <strong>favorise l'esclavage moderne</strong>. La raison principale : le permis lie le travailleur à <strong>un seul employeur</strong>. S'il se plaint, il risque de perdre son emploi et son droit de rester. (ONU Info, 2023)</div>
     <dl class="lex"><div style="--c:var(--c-afrique)"><dt>Exode des cerveaux <small>(fuite des cerveaux)</small></dt><dd>Le départ <strong>permanent de travailleurs qualifiés</strong> (médecins, ingénieurs…), qui <strong>nuit au développement</strong> de leur pays d'origine. Celui-ci perd leurs compétences, les impôts qu'ils auraient payés et l'argent investi pour les former.</dd></div></dl>
     <div class="play">
       <span class="play-t">À toi de jouer</span>
@@ -715,7 +731,7 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     <dl class="lex">
       <div style="--c:var(--accent)"><dt>Économie parallèle <small>(clandestine)</small></dt><dd>Les activités économiques <strong>non déclarées à l'État</strong> : le travail au noir et les activités criminelles. Ces revenus <strong>échappent aux impôts et aux taxes</strong>.</dd></div>
       <div style="--c:var(--accent)"><dt>Travail au noir</dt><dd>Un travail payé mais <strong>non déclaré</strong> à l'État.</dd></div>
-      <div style="--c:var(--accent)"><dt>Charges sociales</dt><dd>Les sommes que l'<strong>employeur</strong> verse au gouvernement (retraite, assurance-emploi…). Quand il embauche au noir, il ne les paie pas.</dd></div>
+      <div style="--c:var(--accent)"><dt>Charges sociales</dt><dd>Les sommes que l'<strong>employeur</strong> doit verser au gouvernement, en plus du salaire, pour financer la retraite, l'assurance-emploi… <span class="ex">L'employeur qui embauche au noir ne les verse pas.</span></dd></div>
       <div style="--c:var(--accent)"><dt>Traite des êtres humains</dt><dd>Recruter ou transporter des personnes par la <strong>force, la menace ou la tromperie</strong> pour les exploiter : travail forcé, prostitution, esclavage.</dd></div>
     </dl>
     <p><strong>Ce que vit un travailleur en situation irrégulière</strong> :</p>
@@ -730,7 +746,7 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     </div>
   </section>
 
-  <div class="qr5" id="apres-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m4 0h2m4 0h2m1 0h7M1 2.5h1m5 0h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h7m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h3m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m4 0h4m2 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h2m1 0h4M1 9.5h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2M2 10.5h5m2 0h2m2 0h2m3 0h8m3 0h1M6 11.5h4m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2M1 12.5h1m4 0h1m2 0h1m2 0h1m3 0h1m3 0h1m1 0h4m3 0h1M1 13.5h2m2 0h3m1 0h5m1 0h1m2 0h1m1 0h1m5 0h2M5 14.5h2m1 0h1m2 0h2m2 0h2m3 0h1m1 0h2m3 0h3M1 15.5h3m2 0h2m1 0h1m1 0h2m1 0h1m5 0h2m1 0h2m2 0h3M4 16.5h2m2 0h3m1 0h2m1 0h3m2 0h3m1 0h1m3 0h1M1 17.5h1m1 0h1m3 0h1m1 0h4m2 0h1m3 0h1m1 0h2m1 0h3m1 0h1M2 18.5h1m3 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m1 0h3M1 19.5h1m1 0h2m1 0h2m2 0h3m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1M3 20.5h3m2 0h1m2 0h1m2 0h2m1 0h4m2 0h3m1 0h1M2 21.5h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h2m2 0h7M9 22.5h1m7 0h3m1 0h1m3 0h5M1 23.5h7m1 0h2m4 0h1m3 0h3m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h8m2 0h3m3 0h2M1 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m4 0h1m1 0h3m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h4m1 0h1m4 0h1m4 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m2 0h6m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1M1 29.5h7m1 0h8m2 0h6m1 0h1m1 0h1"/></svg><div><b>Est-ce que j'ai compris?</b><span>Teste-toi : 5 questions sur la section 4.</span><a href="https://simleprof.github.io/monde/?s=4"><i>Teste-toi sur la section 4 →</i></a></div></div>
+  <div class="qr5" id="apres-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m4 0h2m4 0h2m1 0h7M1 2.5h1m5 0h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h7m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h3m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m4 0h4m2 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h2m1 0h4M1 9.5h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2M2 10.5h5m2 0h2m2 0h2m3 0h8m3 0h1M6 11.5h4m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2M1 12.5h1m4 0h1m2 0h1m2 0h1m3 0h1m3 0h1m1 0h4m3 0h1M1 13.5h2m2 0h3m1 0h5m1 0h1m2 0h1m1 0h1m5 0h2M5 14.5h2m1 0h1m2 0h2m2 0h2m3 0h1m1 0h2m3 0h3M1 15.5h3m2 0h2m1 0h1m1 0h2m1 0h1m5 0h2m1 0h2m2 0h3M4 16.5h2m2 0h3m1 0h2m1 0h3m2 0h3m1 0h1m3 0h1M1 17.5h1m1 0h1m3 0h1m1 0h4m2 0h1m3 0h1m1 0h2m1 0h3m1 0h1M2 18.5h1m3 0h1m2 0h2m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m1 0h3M1 19.5h1m1 0h2m1 0h2m2 0h3m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1M3 20.5h3m2 0h1m2 0h1m2 0h2m1 0h4m2 0h3m1 0h1M2 21.5h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h2m2 0h7M9 22.5h1m7 0h3m1 0h1m3 0h5M1 23.5h7m1 0h2m4 0h1m3 0h3m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h8m2 0h3m3 0h2M1 25.5h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m4 0h1m1 0h3m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h4m1 0h1m4 0h1m4 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m2 0h6m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1M1 29.5h7m1 0h8m2 0h6m1 0h1m1 0h1"/></svg><div><b>Est-ce que j'ai compris?</b><span>Teste-toi : 5 questions sur la section 4.</span><a href="https://simleprof.github.io/monde/?s=4"><i>Teste-toi sur la section 4 →</i></a></div></div>
 
   <header class="sec-head" id="s5">
     <div class="lab">Section 5 <span>Manuel p. 64–67</span></div>
@@ -823,7 +839,7 @@ body:has(#retour-tdb) .vue-choix { display: none; }
     </div>
   </section>
 
-  <div class="qr5" id="apres-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m3 0h3m4 0h2m1 0h7M1 2.5h1m5 0h1m1 0h1m2 0h2m3 0h3m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m3 0h1m1 0h3m2 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1m1 0h1m2 0h3M1 9.5h1m1 0h2m1 0h3m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2M1 10.5h2m1 0h1m5 0h1m1 0h3m3 0h8m3 0h1M1 11.5h1m5 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2M1 12.5h1m1 0h1m4 0h3m1 0h1m3 0h1m3 0h1m1 0h4m3 0h1M1 13.5h1m4 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2M1 14.5h2m1 0h3m2 0h2m1 0h2m1 0h2m3 0h1m1 0h2m3 0h3M2 15.5h2m1 0h1m1 0h1m1 0h2m3 0h1m5 0h2m1 0h2m2 0h3M1 16.5h1m2 0h1m3 0h3m1 0h1m2 0h3m2 0h3m1 0h1m3 0h1M2 17.5h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h2m1 0h3m1 0h1M3 18.5h1m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3M1 19.5h1m1 0h1m1 0h5m1 0h6m1 0h1m3 0h1m1 0h2m1 0h1M5 20.5h1m2 0h2m1 0h1m2 0h2m1 0h4m2 0h3m1 0h1M2 21.5h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h2m2 0h7M9 22.5h5m3 0h3m1 0h1m3 0h5M1 23.5h7m1 0h3m3 0h1m3 0h3m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h1m2 0h1m1 0h3m2 0h3m3 0h2M1 25.5h1m1 0h3m1 0h1m4 0h2m4 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m4 0h1m1 0h3m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m4 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m3 0h2m4 0h1m3 0h1m1 0h2m1 0h1m1 0h1M1 29.5h7m1 0h2m3 0h3m2 0h6m1 0h1m1 0h1"/></svg><div><b>Est-ce que j'ai compris?</b><span>Teste-toi : 5 questions sur la section 5.</span><a href="https://simleprof.github.io/monde/?s=5"><i>Teste-toi sur la section 5 →</i></a></div></div>
+  <div class="qr5" id="apres-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m3 0h3m4 0h2m1 0h7M1 2.5h1m5 0h1m1 0h1m2 0h2m3 0h3m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m3 0h1m1 0h3m2 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1m1 0h1m2 0h3M1 9.5h1m1 0h2m1 0h3m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2M1 10.5h2m1 0h1m5 0h1m1 0h3m3 0h8m3 0h1M1 11.5h1m5 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2M1 12.5h1m1 0h1m4 0h3m1 0h1m3 0h1m3 0h1m1 0h4m3 0h1M1 13.5h1m4 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2M1 14.5h2m1 0h3m2 0h2m1 0h2m1 0h2m3 0h1m1 0h2m3 0h3M2 15.5h2m1 0h1m1 0h1m1 0h2m3 0h1m5 0h2m1 0h2m2 0h3M1 16.5h1m2 0h1m3 0h3m1 0h1m2 0h3m2 0h3m1 0h1m3 0h1M2 17.5h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h2m1 0h3m1 0h1M3 18.5h1m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3M1 19.5h1m1 0h1m1 0h5m1 0h6m1 0h1m3 0h1m1 0h2m1 0h1M5 20.5h1m2 0h2m1 0h1m2 0h2m1 0h4m2 0h3m1 0h1M2 21.5h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h2m2 0h7M9 22.5h5m3 0h3m1 0h1m3 0h5M1 23.5h7m1 0h3m3 0h1m3 0h3m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h1m2 0h1m1 0h3m2 0h3m3 0h2M1 25.5h1m1 0h3m1 0h1m4 0h2m4 0h1m2 0h5m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m4 0h1m1 0h3m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m4 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m3 0h2m4 0h1m3 0h1m1 0h2m1 0h1m1 0h1M1 29.5h7m1 0h2m3 0h3m2 0h6m1 0h1m1 0h1"/></svg><div><b>Est-ce que j'ai compris?</b><span>Teste-toi : 5 questions sur la section 5.</span><a href="https://simleprof.github.io/monde/?s=5"><i>Teste-toi sur la section 5 →</i></a></div></div>
   <div class="note"><b>Retour à la note 1</b>Pour l'étape, relis aussi dans la note « Population S1 à S3 » : l'accroissement naturel et le solde migratoire, le point de vue immigrant ou émigrant, les mesures natalistes et la Chine.</div>
 </main>
 
