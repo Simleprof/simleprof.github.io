@@ -1358,12 +1358,45 @@ function joliReponse(t) {
   return `<p><strong class="${tete.length < 60 ? "tete" : ""}">${par(esc(tete))}</strong></p>${suite.map(s => `<p>${par(esc(s))}</p>`).join("")}`;
 }
 
+const VUES_TBI = "monde:tbi-vues";
+
+const cleQ = q => q.type + "|" + q.s + "|" + (q.t || q.nom || q.titre || q.cible || "");
+
+const vuesTbi = () => {
+  try {
+    return JSON.parse(localStorage.getItem(VUES_TBI)) || [];
+  } catch (e) {
+    return [];
+  }
+};
+
+function noterVuesTbi(qs) {
+  try {
+    const k = qs.map(cleQ);
+    localStorage.setItem(VUES_TBI, JSON.stringify([ ...vuesTbi().filter(x => !k.includes(x)), ...k ].slice(-600)));
+  } catch (e) {}
+}
+
 function serieTbi(n) {
-  const genres = {};
-  melange(questions("ecris")).forEach(q => (genres[q.g] ||= []).push(q));
-  const piles = melange(Object.values(genres)), ec = [];
+  const vues = vuesTbi(), rang = q => vues.lastIndexOf(cleQ(q));
+  const frais = l => melange(l).sort((a, b) => rang(a) - rang(b));
+  const parSec = {};
+  questions("ecris").forEach(q => (parSec[q.s] ||= []).push(q));
+  const piles = melange(Object.values(parSec)).map(l => {
+    const f = frais(l), out = [];
+    while (f.length) {
+      const r = rang(f[0]), lot = f.filter(q => rang(q) === r);
+      f.splice(0, lot.length);
+      const g = {};
+      lot.forEach(q => (g[q.g] ||= []).push(q));
+      const pg = melange(Object.values(g));
+      while (pg.some(p => p.length)) pg.forEach(p => p.length && out.push(p.shift()));
+    }
+    return out.reverse();
+  }), ec = [];
   while (piles.some(p => p.length)) piles.forEach(p => p.length && ec.push(p.pop()));
-  const dx = melange(questions("doigt"));
+  const recents = new Set(vues.slice(-2 * n));
+  const dx = frais(questions("doigt")).filter(q => !recents.has(cleQ(q)));
   const nDx = Math.min(dx.length, Math.max(dx.length ? 1 : 0, Math.round(n * dx.length / (ec.length + dx.length || 1))));
   const qs = [ ...ec.slice(0, n - nDx), ...dx.slice(0, nDx) ];
   if (qs.length < n) qs.push(...[ ...ec.slice(n - nDx), ...dx.slice(nDx) ].slice(0, n - qs.length));
@@ -1372,6 +1405,7 @@ function serieTbi(n) {
     const libres = [ ...Array(out.length + 1).keys() ].filter(p => (p === 0 || out[p - 1].type === "ecris") && (p === out.length || out[p].type === "ecris"));
     out.splice(libres.length ? libres[Math.floor(Math.random() * libres.length)] : out.length, 0, q);
   }
+  noterVuesTbi(out);
   return out;
 }
 
