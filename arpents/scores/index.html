@@ -104,7 +104,7 @@ h1{font-family:var(--fell);font-weight:400;text-align:center;font-size:clamp(2.4
  .ouvrir{display:none}
 }
 </style></head><body>
-<div class="coin"><button type="button" id="son" title="Son">🔊</button><button type="button" id="plein">⛶ Plein écran</button></div>
+<div class="coin"><button type="button" id="partager" hidden>🔗 Lien à partager</button><button type="button" id="son" title="Son">🔊</button><button type="button" id="plein">⛶ Plein écran</button></div>
 <canvas id="confettis"></canvas>
 <div class="annonce" id="annonce" hidden></div>
 <main>
@@ -828,9 +828,22 @@ function lireCode(txt, classe) {
     rendre(null);
     garder();
   });
+  $("partager").onclick = async () => {
+    const b = $("partager"), l = lienFavori();
+    try {
+      await navigator.clipboard.writeText(l);
+    } catch (e) {
+      prompt("Copiez ce lien :", l);
+      return;
+    }
+    b.textContent = "✓ Lien copié : collez-le à vos collègues";
+    setTimeout(() => b.textContent = "🔗 Lien à partager", 4e3);
+  };
   $("plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   function demarrer(cleNeuve) {
     montrer("ecranTableau");
+    $("partager").hidden = false;
+    if (!/[#&]k=/.test(location.hash)) history.replaceState(null, "", lienFavori());
     if (innerWidth <= 700) ouvrirSaisie(true);
     if (cleNeuve) {
       const p = document.createElement("div");
