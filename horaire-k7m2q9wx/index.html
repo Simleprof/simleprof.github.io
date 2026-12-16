@@ -49,6 +49,32 @@ h2 { font-size: 17px; text-transform: uppercase; letter-spacing: .06em; color: v
 .semaine button small { display: block; font-size: 16px; color: var(--doux); }
 .semaine button.actif { outline: 3px solid var(--vif); }
 .semaine button.off { opacity: .55; }
+.entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 34px 0 10px; }
+.entete h2 { margin: 0; }
+.bascule { font: inherit; font-size: 16px; border: 1px solid var(--trait); background: var(--carte); color: var(--vif); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.bascule[aria-pressed="true"] { background: var(--vif); color: var(--fond); border-color: var(--vif); }
+.semaine .case { font: inherit; font-size: 16px; line-height: 1.2; text-align: center; background: var(--carte); color: var(--encre); border: 1px solid var(--trait); border-top: 5px solid var(--trait); border-radius: 10px; padding: 6px 2px; min-height: 60px; cursor: pointer; overflow: hidden; }
+.semaine .case b { display: block; font-size: 16px; }
+.semaine .case span { display: block; color: var(--doux); }
+.case.his { border-top-color: var(--his); } .case.his b { color: var(--his); }
+.case.mon { border-top-color: var(--mon); } .case.mon b { color: var(--mon); }
+.case.fin { border-top-color: var(--fin); } .case.fin b { color: var(--fin); }
+.case.note { border-top-color: var(--note); } .case.note b { font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.case.libre { background: transparent; border-style: dashed; border-top-width: 1px; color: var(--doux); }
+.case.ferme { display: flex; align-items: center; justify-content: center; background: transparent; border-style: dashed; border-top-width: 1px; color: var(--doux); }
+.case.choisi { box-shadow: 0 0 0 2px var(--vif); }
+.annee h3 { font-size: 19px; margin: 22px 0 8px; }
+.annee h3::first-letter { text-transform: uppercase; }
+.grille { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.grille .js { font-size: 16px; color: var(--doux); text-align: center; }
+.grille button { font: inherit; border: 1px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 9px; padding: 4px 2px; min-height: 54px; cursor: pointer; line-height: 1.15; }
+.grille button b { display: block; font-size: 18px; }
+.grille button small { display: block; font-size: 16px; color: var(--doux); }
+.grille .peda { border-style: dashed; border-color: var(--fin); } .grille .peda small { color: var(--fin); }
+.grille .conge, .grille .hors { background: transparent; opacity: .55; }
+.grille .examens { border-color: var(--his); } .grille .examens small { color: var(--his); }
+.grille .aujour { outline: 3px solid var(--vif); outline-offset: 1px; }
+.legende { font-size: 16px; color: var(--doux); margin: 6px 0 0; }
 ul.conges { list-style: none; padding: 0; margin: 0; }
 ul.conges li { padding: 10px 0; border-bottom: 1px solid var(--trait); }
 ul.conges li span { color: var(--doux); font-size: 16px; display: block; }
@@ -67,8 +93,11 @@ ul.conges li span { color: var(--doux); font-size: 16px; display: block; }
   <div id="jour"></div>
   <button class="btn retour" id="auj" hidden>Revenir à aujourd'hui</button>
 
-  <h2>La semaine</h2>
+  <div class="entete"><h2>La semaine</h2><button class="bascule" id="b-semaine" aria-pressed="false">Toute la semaine</button></div>
   <div class="semaine" id="semaine"></div>
+
+  <div class="entete"><h2>Calendrier scolaire</h2><button class="bascule" id="b-annee" aria-pressed="false">Afficher l'année</button></div>
+  <div class="annee" id="annee" hidden></div>
 
   <h2>Prochains congés</h2>
   <ul class="conges" id="conges"></ul>
@@ -95,6 +124,7 @@ const minutes = t => { const [h, m] = t.replace(' h ', ':').split(':').map(Numbe
 const $ = id => document.getElementById(id);
 const auj = () => iso(new Date());
 let vu = null;
+let toute = false; try { toute = localStorage.getItem('horaire-semaine') === '1'; } catch (e) {}
 
 function quand(s) {
   const n = Math.round((date(s) - date(auj())) / 864e5);
@@ -126,7 +156,43 @@ function semaine(s) {
     const t = plus(lundi, i), x = D.jours[t];
     h += '<button data-va="' + t + '" class="' + (t === vu ? 'actif ' : '') + (x && x.j ? '' : 'off') + '">' + JS[i + 1].slice(0, 3) + '. ' + date(t).getDate() + '<small>' + (x && x.j ? 'Jour ' + x.j : 'congé') + '</small></button>';
   }
+  if (!toute) return h;
+  // « Toute la semaine » : les 4 périodes de chaque jour, alignées sous les jours
+  const COURT = { his: 'Hist.', mon: 'Monde', fin: 'Fin.' };
+  for (let i = 0; i < 5; i++) {
+    const t = plus(lundi, i), x = D.jours[t], pos = 'grid-column:' + (i + 1) + ';';
+    const ch = t === vu ? ' choisi' : '';
+    if (!x || !x.j) { h += '<button class="case ferme' + ch + '" data-va="' + t + '" style="' + pos + 'grid-row:2 / span 4">' + (!x ? '—' : (COURT_TYPE[x.t] || 'Congé')) + '</button>'; continue; }
+    x.p.forEach((c, r) => {
+      const cls = c ? (c[0] === 'note' ? 'note' : c[0]) : 'libre';
+      const quoi = !c ? 'Libre' : c[0] === 'note' ? '<b>' + c[1] + '</b>' : '<b>' + COURT[c[0]] + '</b><span>gr. ' + c[1] + '</span>';
+      h += '<button class="case ' + cls + ch + '" data-va="' + t + '" style="' + pos + 'grid-row:' + (r + 2) + '">' + quoi + '</button>';
+    });
+  }
   return h;
+}
+const COURT_TYPE = { peda: 'Péd.', conge: 'Congé', examens: 'Exam.', hors: '—' };
+function annee() {
+  const cles = Object.keys(D.jours).sort();
+  let m = date(cles[0].slice(0, 8) + '01'); const finM = cles[cles.length - 1].slice(0, 7);
+  let h = '';
+  while (iso(m).slice(0, 7) <= finM) {
+    const a = m.getFullYear(), mo = m.getMonth(), nb = new Date(a, mo + 1, 0).getDate();
+    h += '<h3 id="m-' + iso(m).slice(0, 7) + '">' + MOIS[mo] + ' ' + a + '</h3><div class="grille">' + ['lun.','mar.','mer.','jeu.','ven.'].map(j => '<span class="js">' + j + '</span>').join('');
+    let premier = true;
+    for (let d = 1; d <= nb; d++) {
+      const t = iso(new Date(a, mo, d)), dw = new Date(a, mo, d).getDay();
+      if (dw === 0 || dw === 6) continue;
+      if (premier) { h += '<span></span>'.repeat(dw - 1); premier = false; }
+      const x = D.jours[t];
+      const cls = !x ? 'hors' : x.j ? '' : x.t;
+      const sous = !x ? '' : x.j ? 'J' + x.j : COURT_TYPE[x.t] || 'Congé';
+      h += '<button data-va="' + t + '" data-haut="1" class="' + cls + (t === auj() ? ' aujour' : '') + '"' + (x && !x.j ? ' title="' + x.l + '"' : '') + '><b>' + d + '</b><small>' + (sous || '&nbsp;') + '</small></button>';
+    }
+    h += '</div>';
+    m = new Date(a, mo + 1, 1);
+  }
+  return h + '<p class="legende">J = jour du cycle · Péd. = journée pédagogique · Exam. = session d\'examens. Touche un jour pour voir son horaire.</p>';
 }
 function conges() {
   const l = []; let prec = null;
@@ -149,7 +215,14 @@ function pas(n) { let s = plus(vu, n); while (!ouvrable(s)) s = plus(s, n); voir
 $('avant').onclick = () => pas(-1);
 $('apres').onclick = () => pas(1);
 $('auj').onclick = () => voir(auj());
-document.addEventListener('click', e => { const b = e.target.closest('[data-va]'); if (b) voir(b.dataset.va); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-va]'); if (!b) return; voir(b.dataset.va); if (b.dataset.haut) window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('b-semaine').setAttribute('aria-pressed', toute);
+$('b-semaine').onclick = () => { toute = !toute; $('b-semaine').setAttribute('aria-pressed', toute); try { localStorage.setItem('horaire-semaine', toute ? '1' : '0'); } catch (e) {} $('semaine').innerHTML = semaine(vu); };
+$('b-annee').onclick = () => {
+  const ouvert = $('annee').hidden;
+  $('annee').hidden = !ouvert; $('b-annee').setAttribute('aria-pressed', ouvert); $('b-annee').textContent = ouvert ? "Masquer l'année" : "Afficher l'année";
+  if (ouvert) { $('annee').innerHTML = annee(); const ici = document.getElementById('m-' + auj().slice(0, 7)); if (ici) ici.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+};
 let x0 = null;
 document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 70) pas(dx < 0 ? 1 : -1); x0 = null; });
